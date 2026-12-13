@@ -4,7 +4,9 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
-import { Share2, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { ArrowRight, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import AuthShell from '@/components/AuthShell';
+import styles from '@/app/auth.module.css';
 
 function LoginFormContent() {
   const router = useRouter();
@@ -58,29 +60,13 @@ function LoginFormContent() {
   };
 
   return (
-    <div style={{ maxWidth: '440px', width: '100%' }} className="glass-panel animate-fade-in">
-      <div style={{ padding: '36px' }}>
-        {/* Header Logo */}
+    <div style={{ maxWidth: '440px' }} className={`${styles.authCard} animate-fade-in`}>
+      <div className={styles.authCardBody}>
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '14px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 16px auto',
-              boxShadow: '0 4px 20px rgba(99, 102, 241, 0.4)',
-            }}
-          >
-            <Share2 style={{ width: '26px', height: '26px', color: '#fff' }} />
-          </div>
           <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: '#f8fafc', marginBottom: '6px' }}>
             Welcome Back
           </h2>
-          <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
+          <p style={{ fontSize: '0.9rem', color: '#aaa98c' }}>
             Sign in to access your Social Automater workspace
           </p>
         </div>
@@ -96,7 +82,7 @@ function LoginFormContent() {
               borderRadius: '10px',
               background: 'rgba(16, 185, 129, 0.12)',
               border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#34d399',
+              color: '#b9e769',
               fontSize: '0.88rem',
               marginBottom: '20px',
             }}
@@ -130,34 +116,26 @@ function LoginFormContent() {
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div>
             <label className="input-label">Email Address</label>
-            <div style={{ position: 'relative' }}>
-              <Mail style={{ position: 'absolute', left: '14px', top: '14px', width: '18px', height: '18px', color: '#64748b' }} />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@company.com"
-                className="input-field"
-                style={{ paddingLeft: '42px' }}
-              />
-            </div>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@company.com"
+              className="input-field"
+            />
           </div>
 
           <div>
             <label className="input-label">Password</label>
-            <div style={{ position: 'relative' }}>
-              <Lock style={{ position: 'absolute', left: '14px', top: '14px', width: '18px', height: '18px', color: '#64748b' }} />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="input-field"
-                style={{ paddingLeft: '42px' }}
-              />
-            </div>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="input-field"
+            />
           </div>
 
           <button type="submit" disabled={loading} aria-busy={loading} className="btn-primary" style={{ width: '100%', marginTop: '6px' }}>
@@ -176,9 +154,9 @@ function LoginFormContent() {
         </form>
 
         <div style={{ textAlign: 'center', marginTop: '24px', paddingTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-          <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
+          <p style={{ fontSize: '0.88rem', color: '#aaa98c' }}>
             Don&apos;t have an account yet?{' '}
-            <Link href="/register" style={{ color: '#818cf8', fontWeight: 600, textDecoration: 'none' }}>
+            <Link href="/register" style={{ fontWeight: 600, textDecoration: 'none' }}>
               Register as Admin
             </Link>
           </p>
@@ -190,18 +168,10 @@ function LoginFormContent() {
 
 export default function LoginPage() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-      }}
-    >
-      <Suspense fallback={<div style={{ color: '#94a3b8' }}>Loading login...</div>}>
+    <AuthShell>
+      <Suspense fallback={<div style={{ color: '#aaa98c' }}>Loading login...</div>}>
         <LoginFormContent />
       </Suspense>
-    </div>
+    </AuthShell>
   );
 }

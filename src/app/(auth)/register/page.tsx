@@ -4,7 +4,9 @@ import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { signIn } from 'next-auth/react';
-import { Share2, Lock, Mail, User as UserIcon, ArrowRight, AlertCircle, ShieldCheck, Users, Zap, Loader2 } from 'lucide-react';
+import { Lock, Mail, User as UserIcon, ArrowRight, AlertCircle, Users, Zap, Loader2 } from 'lucide-react';
+import AuthShell from '@/components/AuthShell';
+import styles from '@/app/auth.module.css';
 
 function RegisterFormContent() {
   const router = useRouter();
@@ -107,35 +109,18 @@ function RegisterFormContent() {
 
   if (verifyingToken) {
     return (
-      <div className="glass-panel" style={{ padding: '40px', textAlign: 'center', maxWidth: '440px' }}>
-        <Loader2 className="animate-spin" style={{ width: '32px', height: '32px', color: '#818cf8', margin: '0 auto 16px auto', animation: 'spin 1s linear infinite' }} />
-        <h3 style={{ color: '#f8fafc', fontSize: '1.1rem' }}>Verifying Invitation Link...</h3>
-        <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginTop: '6px' }}>Validating secure workspace invitation details.</p>
+      <div className={styles.authCard} style={{ maxWidth: '440px', padding: '40px', textAlign: 'center' }}>
+        <Loader2 className="animate-spin" style={{ width: '32px', height: '32px', color: '#b9e769', margin: '0 auto 16px auto', animation: 'spin 1s linear infinite' }} />
+        <h3 style={{ color: '#f4f1dc', fontSize: '1.1rem' }}>Verifying Invitation Link...</h3>
+        <p style={{ color: '#aaa98c', fontSize: '0.88rem', marginTop: '6px' }}>Validating secure workspace invitation details.</p>
       </div>
     );
   }
 
   return (
-    <div style={{ maxWidth: '460px', width: '100%' }} className="glass-panel animate-fade-in">
-      <div style={{ padding: '36px' }}>
-        {/* Header Logo */}
+    <div className={`${styles.authCard} animate-fade-in`}>
+      <div className={styles.authCardBody}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div
-            style={{
-              width: '48px',
-              height: '48px',
-              borderRadius: '14px',
-              background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              margin: '0 auto 16px auto',
-              boxShadow: '0 4px 20px rgba(99, 102, 241, 0.4)',
-            }}
-          >
-            <Share2 style={{ width: '26px', height: '26px', color: '#fff' }} />
-          </div>
-
           {inviteDetails ? (
             <>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f8fafc', marginBottom: '6px' }}>
@@ -161,8 +146,8 @@ function RegisterFormContent() {
         {inviteDetails && (
           <div
             style={{
-              background: 'rgba(99, 102, 241, 0.1)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
+              background: 'rgba(185, 231, 105, 0.08)',
+              border: '1px solid rgba(185, 231, 105, 0.22)',
               borderRadius: '12px',
               padding: '14px 16px',
               marginBottom: '20px',
@@ -172,18 +157,18 @@ function RegisterFormContent() {
             }}
           >
             <div>
-              <span style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', fontWeight: 700 }}>
+              <span style={{ fontSize: '0.75rem', color: '#aaa98c', textTransform: 'uppercase', fontWeight: 700 }}>
                 Assigned Role (Locked)
               </span>
-              <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f8fafc', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '1rem', fontWeight: 700, color: '#f4f1dc', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 {inviteDetails.role === 'MANAGER' ? (
                   <>
-                    <Users style={{ width: '16px', height: '16px', color: '#22d3ee' }} />
+                    <Users style={{ width: '16px', height: '16px', color: '#b9e769' }} />
                     Workspace Manager
                   </>
                 ) : (
                   <>
-                    <Zap style={{ width: '16px', height: '16px', color: '#34d399' }} />
+                    <Zap style={{ width: '16px', height: '16px', color: '#b9e769' }} />
                     Content Creator
                   </>
                 )}
@@ -280,27 +265,6 @@ function RegisterFormContent() {
             </div>
           </div>
 
-          {/* If NOT invited, show default role badge (ADMIN) */}
-          {!inviteDetails && (
-            <div
-              style={{
-                background: 'rgba(168, 85, 247, 0.1)',
-                border: '1px solid rgba(168, 85, 247, 0.25)',
-                borderRadius: '10px',
-                padding: '10px 14px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck style={{ width: '16px', height: '16px', color: '#c084fc' }} />
-                <span style={{ fontSize: '0.85rem', color: '#e9d5ff', fontWeight: 600 }}>Initial Role: Workspace Admin</span>
-              </div>
-              <span className="role-badge role-admin">ADMIN</span>
-            </div>
-          )}
-
           <button type="submit" disabled={loading} aria-busy={loading} className="btn-primary" style={{ width: '100%', marginTop: '8px' }}>
             {loading ? (
               <>
@@ -317,9 +281,9 @@ function RegisterFormContent() {
         </form>
 
         <div style={{ textAlign: 'center', marginTop: '24px', paddingTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-          <p style={{ fontSize: '0.88rem', color: '#94a3b8' }}>
+          <p style={{ fontSize: '0.88rem', color: '#aaa98c' }}>
             Already have an account?{' '}
-            <Link href="/login" style={{ color: '#818cf8', fontWeight: 600, textDecoration: 'none' }}>
+            <Link href="/login" style={{ fontWeight: 600, textDecoration: 'none' }}>
               Sign In
             </Link>
           </p>
@@ -331,18 +295,10 @@ function RegisterFormContent() {
 
 export default function RegisterPage() {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '24px',
-      }}
-    >
-      <Suspense fallback={<div style={{ color: '#94a3b8' }}>Loading registration form...</div>}>
+    <AuthShell>
+      <Suspense fallback={<div style={{ color: '#aaa98c' }}>Loading registration form...</div>}>
         <RegisterFormContent />
       </Suspense>
-    </div>
+    </AuthShell>
   );
 }

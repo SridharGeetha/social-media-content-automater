@@ -282,7 +282,6 @@ export default function LandingGallery({ dashboardHref, userRole }: LandingGalle
             />
           ))}
         </div>
-        <span className={styles.slideCounter}><strong>0{activeSlide + 1}</strong><i />0{slideCount}</span>
         <span className={styles.copyright}>© 2026 Social Media Content Automater</span>
       </div>
       <span className={styles.visuallyHidden} aria-live="polite">Slide {activeSlide + 1} of {slideCount}</span>

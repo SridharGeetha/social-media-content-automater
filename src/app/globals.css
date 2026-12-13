@@ -183,6 +183,7 @@ body {
 
 .dashboard-sidebar {
   color: #f2fff0;
+  background: linear-gradient(180deg, #09140e 0%, #0b1b11 56%, #0c2115 100%) !important;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -192,7 +193,24 @@ body {
 
 .dashboard-sidebar nav button span,
 .dashboard-sidebar nav a span {
-  color: #ffffff !important;
+  color: #f8f6e8 !important;
+}
+
+.dashboard-sidebar nav > button,
+.dashboard-sidebar nav > a {
+  color: #f8f6e8 !important;
+}
+
+.dashboard-sidebar nav > button > svg,
+.dashboard-sidebar nav > a > svg {
+  color: #f8f6e8;
+}
+
+.dashboard-sidebar nav > button:hover,
+.dashboard-sidebar nav > a:hover,
+.dashboard-sidebar nav > button:hover > svg,
+.dashboard-sidebar nav > a:hover > svg {
+  color: #b9e769 !important;
 }
 
 .dashboard-sidebar nav > button,
@@ -1201,14 +1219,14 @@ select:focus,
   background: transparent;
   border: none;
   border-radius: 10px;
-  color: #B9E769;
+  color: #F8F6E8;
   cursor: pointer;
   transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0;
 }
 
 .notification-trigger-btn:hover {
-  color: #E7E1B1;
+  color: #B9E769;
 }
 
 .notification-trigger-btn:focus-visible {
@@ -1218,7 +1236,7 @@ select:focus,
 
 .notification-trigger-btn.active {
   background: transparent;
-  color: #E7E1B1;
+  color: #B9E769;
 }
 
 .notification-badge-count {
@@ -1251,7 +1269,7 @@ select:focus,
   right: 0;
   width: 420px;
   max-width: min(420px, calc(100vw - 32px));
-  background: #11170f;
+  background: linear-gradient(180deg, #09140e 0%, #0b1b11 56%, #0c2115 100%);
   border: 1px solid rgba(231, 225, 177, 0.24);
   border-radius: 6px;
   box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.75);
@@ -1728,4 +1746,3 @@ select:focus,
     right: -12px;
   }
 }
-

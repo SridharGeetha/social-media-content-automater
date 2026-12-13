@@ -265,7 +265,7 @@ export default function PostsManager({ userRole, currentUserId, initialStatus = 
     return () => window.clearTimeout(request);
   }, [createPostTrigger, createPostStatus, openCreateModal]);
 
-  // Open Edit Modal
+  // Open Edit Modal 
   const openEditModal = (post: PostItem) => {
     let schedDate = '';
     if (post.scheduledAt) {
